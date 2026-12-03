@@ -1,0 +1,231 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0b1020;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background Design */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #7048e8;
+    filter: blur(150px);
+    opacity: 0.25;
+    top: -100px;
+    left: -100px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #00c9d8;
+    filter: blur(150px);
+    opacity: 0.15;
+    bottom: -100px;
+    right: -100px;
+    z-index: -1;
+}
+
+/* Main Container */
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 65px 0;
+    text-align: center;
+}
+
+/* Heading */
+
+h1 {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #a78bfa, #22d3ee);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #a5acc5;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+}
+
+/* Search Box */
+
+.search-box {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.search-box input::placeholder {
+    color: #9ca3b8;
+}
+
+/* Search Button */
+
+.search-box button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8056ed, #4263eb);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s ease;
+}
+
+.search-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(110, 80, 230, 0.5);
+}
+
+/* Message */
+
+#message {
+    color: #a5acc5;
+    margin: 25px 0;
+    font-size: 14px;
+}
+
+/* Image Gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+/* Image Cards */
+
+.image-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+.image-card:hover {
+    transform: translateY(-8px);
+    border-color: #8b75ff;
+    box-shadow: 0 15px 35px rgba(90, 70, 180, 0.2);
+}
+
+/* Gallery Images */
+
+.image-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 11px;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.image-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Photographer Name */
+
+.image-card p {
+    color: #c3c8dc;
+    font-size: 12px;
+    margin-top: 13px;
+    padding-bottom: 5px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 45px 0;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .image-card img {
+        height: 230px;
+    }
+}
